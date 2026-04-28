@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Recipes</title>
+</head>
+
+<body>
+    <h1>Recipes</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="title" placeholder="Title" required>
+        <input type="text" name="description" placeholder="Description" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        {% for recipe in recipes %}
+        <li>
+            <strong>{{ recipe.title }}</strong> - {{ recipe.description }}
+            <a href="/delete/{{ recipe.id }}">Delete</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+
+</html>
